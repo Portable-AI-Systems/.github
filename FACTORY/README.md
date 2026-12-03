@@ -1,17 +1,20 @@
-# Portable AI Factory 2077 — single repository publishing
+# Portable AI Factory 2077 — publish a product
 
-Canonical repository: **Portable-AI-Systems/.github**, branch **main**. Cloudflare Worker: **portable-ai-catalog**.
+One repository: **Portable-AI-Systems/.github** (main). One product folder. One public website.
 
-## Create or update from ChatGPT
-1. Ask for the product idea or source. Identify the category and prepare the product copy, cover and authorized release files.
-2. Present the cover and product page contents for approval. Record whether the user has expressly authorized public redistribution of each release asset. Existing artwork remains unchanged unless replacement is approved.
-3. Create or update only PRODUCTS/<CATEGORY>/<slug>/ in the canonical repository. PRODUCT.json is the editorial source. A valid cover (COVER.svg, COVER.png or COVER.webp) is required. Follow PRODUCT.template.json.
-4. For catalog-only products, publish:true, public_release_approved:false and resources:{} publish the page but no runtime. Never upload private material to this public repository. For approved public resources, store only approved DOWNLOAD.zip, SKILL.md, MASTER.md and/or INSTALL.md beside the manifest and record the SHA-256 digest for every file. Approval cannot be inferred merely from publish:true.
-5. Check the latest main revision, validate the schema, globally unique slug, cover and release assets. Commit the complete product update atomically. Do not create a repository per product or edit generated HTML manually.
-6. Cloudflare runs node scripts/build.mjs automatically on pushes to main and deploys site/. Confirm the exact commit, successful build, and the live product page. Report PENDING if deployment is incomplete; do not claim success prematurely.
+## Every production
+1. Create the complete deliverable and package it in DOWNLOAD.zip. Identify its category and unique slug.
+2. Generate an original 16:9 cover and write PRODUCT.json: name, description, intended users, capabilities, quick start, examples, version and license.
+3. Show the cover and concise product-page preview in ChatGPT. Obtain approval of the page, artwork and public distribution of the actual package. Never commit private material to this public repository.
+4. Save the approved cover, PRODUCT.json and DOWNLOAD.zip in PRODUCTS/<CATEGORY>/<slug>/ in one atomic commit. The manifest must set publish:true, public_release_approved:true, and resources.zip with path DOWNLOAD.zip and the actual SHA-256 digest. Optional approved SKILL.md, MASTER.md and INSTALL.md are supported.
+5. Cloudflare automatically builds the page and hosts the ZIP at /downloads/<slug>/DOWNLOAD.zip. The primary button downloads directly from the website; no GitHub account or external service is needed.
+6. Verify the commit, build, live product page and actual ZIP download (HTTP success and SHA-256). Return the two website links: product page and direct download. If not verified, report PENDING or BLOCKED, never completed.
 
-For a new product: copy the template and replace every placeholder. For updates: edit the existing manifest and assets; preserve unaffected data. To unpublish: set publish:false; for formerly public files, remove them from the working tree, noting Git history and caches may retain public copies.
+## Exceptions and updates
+A catalog-only preview is not a finished production: use publish:true, public_release_approved:false and resources:{} only for a separately approved preview. Do not claim a download exists. Unapproved/private packages stay outside this public repository. Existing catalog-only entries remain previews until their release rights are cleared.
 
-The public site groups and filters products by type. Examples and guide sections are optional public material. Download and copy controls appear only for approved release assets. GitHub is the sole editorial source; no Drive, no external repository scans, no scheduled synchronization dependency.
+Use the existing slug for updates. Preserve approved cover art unless a replacement is approved. Maximum ZIP size: 25 MiB. Keep category folders and website URLs stable. No additional repository, Google Drive, manual upload to Cloudflare or cross-repository synchronization.
 
-This is the publishing workflow, not a reconstruction of any private product-creation engine. Creation tools may be used in ChatGPT before publication.
+Categories: PORTABLE-SYSTEMS, SKILLS, PLUGINS, MASTER-PROMPTS, WEB-APPS.
+
+See PRODUCT.template.json for fields. This is the publication workflow; the product creation itself takes place in ChatGPT or an appropriate creation tool.

@@ -32,6 +32,7 @@ for(const type of Object.keys(types)){
   const names={zip:'DOWNLOAD.zip',skill:'SKILL.md',master_prompt:'MASTER.md',instructions:'INSTALL.md'};
   if(!m.resources||Array.isArray(m.resources)||typeof m.resources!=='object')fail('Invalid resources '+slug);
   if(Object.keys(m.resources).length&&!m.public_release_approved)fail('Unapproved resources '+slug);
+  if(m.public_release_approved&&!Object.hasOwn(m.resources,'zip'))fail('Public release requires DOWNLOAD.zip: '+slug);
   for(const [key,r] of Object.entries(m.resources)){
    if(!Object.hasOwn(names,key)||r.path!==names[key]||!r.sha256||!/^[a-f0-9]{64}$/.test(r.sha256))fail('Invalid release asset '+slug+' '+key);
    const b=await readFile(dir+'/'+r.path,key==='zip'?25*1024*1024:1024*1024);

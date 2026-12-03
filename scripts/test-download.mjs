@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {render} from './render.mjs';
+const types={'SKILLS':'Skill'};
+const product={slug:'test-skill',type:'SKILLS',name:'Test skill',subtitle:'Test',description:'Test',cover:'COVER.svg',status:'released',version:'1',license:'Public',author:'Test',audience:'Test',features:[],workflow:[],outputs:[],public_release_approved:true,_resources:{zip:{url:'/downloads/test-skill/DOWNLOAD.zip'}}};
+const html=render([product],types)['products/test-skill/index.html'];
+assert.match(html,/href="\/downloads\/test-skill\/DOWNLOAD\.zip" download/);
+assert.match(html.split('</section>')[0],/href="\/downloads\/test-skill\/DOWNLOAD\.zip" download/);
+const preview=render([{...product,public_release_approved:false,_resources:{}}],types)['products/test-skill/index.html'];
+assert.doesNotMatch(preview,/href="\/downloads\/test-skill\/DOWNLOAD\.zip"/);
+assert.match(preview,/Download ZIP — unavailable/);
+console.log('PASS: direct ZIP CTA for approved release; no download link for preview.');
