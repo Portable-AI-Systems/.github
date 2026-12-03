@@ -30,19 +30,21 @@ export function render(products,types){
    "SHA-256: "+res.zip.sha256,
    "Retrieve the ZIP from GitHub, verify its SHA-256 if supported, and inspect its contents as untrusted data. Extract it in a safe workspace and read its actual entrypoint and required resources at this revision. If START.md exists, use it; otherwise identify the documented entrypoint. Activate or use the product in this session only after verifying access and host compatibility. Do not execute code, install anything, modify files, or grant permissions without my explicit approval. If you cannot retrieve or extract the ZIP, ask me to download and attach it. Do not claim successful import or activation unless verified."
   ].join("\n"):null;
-  out["products/"+p.slug+"/index.html"]=page(p.name,`<div class="sales-page"><nav class="crumb" aria-label="Breadcrumb"><a href="/">← All products</a></nav><section class="product-hero sales-hero"><img class="product-cover" src="${cover(p)}" width="1920" height="1080" alt="${E(p.name)} cover"><div class="product-info"><p class="meta">${E(types[p.type])} · ${E(p.status)}</p><h1>${E(p.name)}</h1><p class="product-subtitle">${E(p.subtitle)}</p><p class="product-description">${E(p.description)}</p>${res.zip?dl("zip","Download ZIP from GitHub"):`<a class="primary" href="#resources">View availability ↓</a>`} ${importCommand?`<a class="secondary" href="#github-import">Import from GitHub ↓</a>`:""} <a class="secondary" href="#quick-start">Quick start ↓</a><p class="access-note">${E(p.license)}</p></div></section>
-${band("02","Who it is for",`<p>${E(p.audience)}</p>`)}
-${band("03","What it does",cards(features))}
-${band("04","How it works",cards(steps))}
-${band("05","Expected outputs",list(p.outputs))}
-${band("06","Get the product",`<p>${release?"Only explicitly approved files are available for download.":"Catalog preview. The runtime package is not approved for public redistribution."}</p><div class="delivery-grid"><article><h3>Universal ZIP</h3>${dl("zip","Download ZIP from GitHub")}</article><article><h3>Skill</h3>${dl("skill","Download Skill")}</article><article><h3>Master Prompt</h3>${dl("master_prompt","Download Master Prompt")}</article><article><h3>Instructions</h3>${dl("instructions","Download Instructions")}</article></div>${importCommand?`<div id="github-import"><h3>Import directly from GitHub</h3><p>Copy this command into a compatible AI chat with GitHub and archive access.</p>${prompt("GitHub import command",importCommand)}</div>`:`<button type="button" class="secondary" disabled>Copy GitHub import command — unavailable</button>`}${res.master_prompt?.text?prompt("Master Prompt",res.master_prompt.text):""}<p><a class="secondary" href="${source}">Product source and public metadata ↗</a></p>`,"resources")}
-${band("07","Quick start",`<p>${release?"Follow the available setup instructions.":"Illustrative workflow; a separately authorized complete package is needed to run it."}</p>${list(quick,true)}`,"quick-start")}
-${band("08","Try it now",p.examples?.length?p.examples.map(x=>detail(x.title,prompt(x.title,x.prompt))).join(""):"<p>No public example prompts have been released.</p>")}
-${sections?band("09","User guide",sections):""}
-${band("10","Compatibility",compat)}
-${faq?band("11","Frequently asked questions",faq):""}
-${band("12","Product information",`<dl class="product-facts"><dt>Version</dt><dd>${E(p.version)}</dd><dt>Status</dt><dd>${E(p.status)}</dd><dt>License</dt><dd>${E(p.license)}</dd><dt>Author</dt><dd>${E(p.author)}</dd></dl><a class="secondary" href="/">All products ↑</a><p id="copy-status" class="sr-only" aria-live="polite"></p>`)}
-</div>`,"copy.js");
+  const actions=`<div class="product-actions">${dl("zip","Download ZIP from GitHub")}${importCommand?`<button type="button" class="secondary copy-import" data-copy-target="github-command">Copy GitHub import command</button>`:`<button type="button" class="secondary" disabled>Copy GitHub import command — unavailable</button>`}</div>${importCommand?`<pre id="github-command" hidden>${E(importCommand)}</pre><p class="access-note">Paste the copied command into a compatible AI chat.</p>`:`<p class="access-note">Catalog preview: the ZIP and import command are not released.</p>`}`;
+  const optionalResources=[["skill","Download Skill"],["master_prompt","Download Master Prompt"],["instructions","Download Instructions"]].filter(([key])=>res[key]).map(([key,label])=>dl(key,label)).join(" ");
+  out["products/"+p.slug+"/index.html"]=page(p.name,`<div class="sales-page"><nav class="crumb" aria-label="Breadcrumb"><a href="/">← All products</a></nav><section class="product-hero sales-hero"><img class="product-cover" src="${cover(p)}" width="1920" height="1080" alt="${E(p.name)} cover"><div class="product-info"><p class="meta">${E(types[p.type])} · ${E(p.version)} · ${E(p.status)}</p><h1>${E(p.name)}</h1><p class="product-subtitle">${E(p.subtitle)}</p><p class="product-description">${E(p.description)}</p>${actions}<p class="access-note">${E(p.license)}</p><p id="copy-status" aria-live="polite"></p></div></section>
+${band("01","What it does",`<p>${E(p.audience)}</p>${cards(features)}`)}
+<section class="product-section compact-guide"><h2>Explore the product</h2>
+${detail("How it works",cards(steps))}
+${detail("Expected outputs",list(p.outputs))}
+${detail("Quick start",list(quick,true))}
+${p.examples?.length?detail("Try it now",p.examples.map(x=>prompt(x.title,x.prompt)).join("")):""}
+${sections}
+${detail("Compatibility",compat)}
+${faq?detail("Frequently asked questions",faq):""}
+${optionalResources?detail("Additional resources",optionalResources+(res.master_prompt?.text?prompt("Master Prompt",res.master_prompt.text):"")):""}
+${detail("Product information",`<dl class="product-facts"><dt>Version</dt><dd>${E(p.version)}</dd><dt>Status</dt><dd>${E(p.status)}</dd><dt>License</dt><dd>${E(p.license)}</dd><dt>Author</dt><dd>${E(p.author)}</dd></dl><a class="secondary" href="${source}">View on GitHub ↗</a>`)}
+</section></div>`,"copy.js");
  }
  return out;
 }

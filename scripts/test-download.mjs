@@ -6,7 +6,9 @@ const product={slug:'test-skill',type:'SKILLS',name:'Test skill',subtitle:'Test'
 const html=render([product],types)['products/test-skill/index.html'];
 assert.ok(html.includes('href="'+raw+'" download'));
 assert.ok(html.split('</section>')[0].includes('href="'+raw+'" download'));
-assert.ok(html.includes('Copy GitHub import command'));
+assert.ok(html.split('</section>')[0].includes('data-copy-target="github-command"'));
+assert.ok(html.split('</section>')[0].includes('Copy GitHub import command'));
+assert.ok(html.includes('id="github-command" hidden'));
 assert.ok(html.includes('Revision: '+revision));
 assert.ok(html.includes('SHA-256: '+sha256));
 assert.ok(html.includes('Package: '+raw));

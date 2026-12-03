@@ -18,3 +18,6 @@ Use the existing slug for updates. Preserve approved cover art unless a replacem
 Categories: PORTABLE-SYSTEMS, SKILLS, PLUGINS, MASTER-PROMPTS, WEB-APPS.
 
 See PRODUCT.template.json for fields. This is the publication workflow; the product creation itself takes place in ChatGPT or an appropriate creation tool.
+
+## Fixed product-page layout
+The first screen shows cover, title, concise description and two primary actions: Download ZIP from GitHub and Copy GitHub import command. Copy acts immediately, without scrolling or opening another page. Both actions remain visibly disabled in catalog previews. Further instructions, examples and technical information are expandable; never bury the main actions below the fold.
