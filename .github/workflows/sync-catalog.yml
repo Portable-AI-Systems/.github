@@ -1,0 +1,34 @@
+name: Synchronize Portable catalog
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: portable-catalog-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Read public product manifests
+        env:
+          CATALOG_READ_TOKEN: ${{ secrets.CATALOG_READ_TOKEN }}
+        run: node scripts/sync.mjs
+      - name: Generate static pages
+        run: node scripts/build.mjs
+      - name: Commit changed catalog
+        run: |
+          git config user.name "portable-catalog[bot]"
+          git config user.email "portable-catalog[bot]@users.noreply.github.com"
+          git add profile/CATALOG.json profile/ASSETS site
+          if [ -d profile/DOWNLOADS ]; then git add profile/DOWNLOADS; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Sync public Portable catalog"
+            git push
+          fi
