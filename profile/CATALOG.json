@@ -6,11 +6,11 @@
       "slug": "book-creator-pro",
       "name": "Book Creator Pro",
       "subtitle": "Write Complete Practical How-To Books",
-      "description": "Turn your expertise into a structured, practical book. Book Creator Pro guides you from the initial idea and reader profile to an approved outline, complete chapters, revision and manuscript assembly — using your preferred compatible AI assistant.",
+      "description": "Turn your expertise into a structured, practical book. Define your reader and learning outcome, approve a chapter outline, draft and revise each chapter, then assemble your manuscript with a compatible AI assistant.",
       "repository": "https://github.com/Portable-AI-Systems/book-creator-pro",
       "cover": "profile/ASSETS/book-creator-pro.svg",
       "status": "candidate-private",
-      "visibility": "private",
+      "visibility": "public",
       "cover_kind": "product-cover",
       "presentation": {
         "audience": "Authors, educators and independent publishers preparing practical books.",
@@ -31,6 +31,7 @@
         ],
         "version_label": "Universal Portable · v2.0.0-candidate.1 · Private evaluation · Personal, non-commercial use",
         "quick_start": "**01 — Download & Drag and Drop**\n\n[**Download the universal ZIP**](DOWNLOAD/Book-Creator-Pro-2.0.0-candidate.1.zip). Attach it to your AI chat and send it. If the wizard does not appear, paste:\n\n```text\nRead START.md from the attached Book Creator Pro package and start the guided setup.\n```\n\n**02 — Run from GitHub**\n\nPaste this into an AI assistant with authorized repository access:\n\n```text\nActivate Book Creator Pro from https://github.com/Portable-AI-Systems/book-creator-pro.\nRead START.md, MANIFEST.json, MASTER.md, SETUP/WIZARD.md, SETUP/ENVIRONMENT_CHECK.md and PORTABLE/MASTER.md at commit 4113745961435e9de063e50d4e989e99d11dd0b5.\nStart the guided setup. Verify access before claiming readiness. Do not modify the repository.\n```\n\n**03 — Clone locally**\n\nRun in an authenticated terminal with Git installed:\n\n```bash\ngit clone https://github.com/Portable-AI-Systems/book-creator-pro.git\ncd book-creator-pro\ngit checkout 4113745961435e9de063e50d4e989e99d11dd0b5\n```\n\nOpen the folder in an AI agent with file access and request:\n\n```text\nRead START.md and the required local resources in this folder. Start the guided setup.\n```\n\nUploading or cloning is not a guarantee of automatic activation or native installation. The setup checks actual host capabilities.",
+        "source_readme_sha": "d9647e1a64c38d7dea73907a6eaf944b119acb11",
         "sections": [
           {
             "title": "01 — Discover | What it does",
@@ -89,7 +90,6 @@
             "text": "**Status: CANDIDATE — NOT CERTIFIED.**\n\nStructural checks were performed on the release package. Original editorial engine and audit evidence are preserved. Independent host tests, long chapter tests, native installation, state recovery and redistribution rights remain pending.\n\nThe original source limits this prompt and its results to personal, non-commercial use. No new redistribution or open-source license is granted. Private evaluation only pending rights review.\n\n[Quality report](QUALITY/QA-REPORT.md) · [Original audit](PORTABLE/QUALITY/QA_REPORT.md) · [Rights notice](LICENSE.md) · [Product manifest](MANIFEST.json)\n\nAuthor: Emanuele BDC · Original attribution: EmaF205."
           }
         ],
-        "source_readme_sha": "d9647e1a64c38d7dea73907a6eaf944b119acb11",
         "sales": {
           "tagline": "Turn your expertise into a practical book.",
           "audience": "Authors, educators, specialists and independent creators who want to turn practical knowledge into a structured manuscript.",
@@ -209,9 +209,7 @@
         }
       },
       "download": {
-        "access": "private",
-        "filename": "Book-Creator-Pro-2.0.0-candidate.1.zip",
-        "path": "DOWNLOAD/Book-Creator-Pro-2.0.0-candidate.1.zip"
+        "access": "unavailable"
       }
     },
     {
