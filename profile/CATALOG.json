@@ -89,7 +89,124 @@
             "text": "**Status: CANDIDATE — NOT CERTIFIED.**\n\nStructural checks were performed on the release package. Original editorial engine and audit evidence are preserved. Independent host tests, long chapter tests, native installation, state recovery and redistribution rights remain pending.\n\nThe original source limits this prompt and its results to personal, non-commercial use. No new redistribution or open-source license is granted. Private evaluation only pending rights review.\n\n[Quality report](QUALITY/QA-REPORT.md) · [Original audit](PORTABLE/QUALITY/QA_REPORT.md) · [Rights notice](LICENSE.md) · [Product manifest](MANIFEST.json)\n\nAuthor: Emanuele BDC · Original attribution: EmaF205."
           }
         ],
-        "source_readme_sha": "d9647e1a64c38d7dea73907a6eaf944b119acb11"
+        "source_readme_sha": "d9647e1a64c38d7dea73907a6eaf944b119acb11",
+        "sales": {
+          "tagline": "Turn your expertise into a practical book.",
+          "audience": "Authors, educators, specialists and independent creators who want to turn practical knowledge into a structured manuscript.",
+          "benefits": [
+            {
+              "title": "Start with a clear reader outcome",
+              "text": "Define your topic, niche, audience and measurable learning goal before writing."
+            },
+            {
+              "title": "Build a stronger book plan",
+              "text": "Explore 11 crucial questions and approve a coherent chapter outline."
+            },
+            {
+              "title": "Write substantial chapters",
+              "text": "Develop explanations, examples, checklists and exercises chapter by chapter; completed chapters target at least 1,000 substantive words."
+            },
+            {
+              "title": "Revise with purpose",
+              "text": "Expand useful content, check consistency and flag unsupported claims."
+            },
+            {
+              "title": "Keep your work portable",
+              "text": "Save actual state, outline and drafts, and resume with the required resources in a compatible AI environment."
+            }
+          ],
+          "steps": [
+            {
+              "title": "Configure",
+              "text": "Choose your manuscript language, reader and outcome; verify the available AI capabilities."
+            },
+            {
+              "title": "Plan & write",
+              "text": "Approve the editorial outline, then draft and review one chapter at a time."
+            },
+            {
+              "title": "Refine & assemble",
+              "text": "Review facts, gaps and terminology. Assemble completed chapters and save the actual drafts."
+            }
+          ],
+          "activation": {
+            "master": "Start Book Creator Pro using the trusted package I have attached. Read START.md, MANIFEST.json, MASTER.md, SETUP/WIZARD.md, SETUP/ENVIRONMENT_CHECK.md and PORTABLE/MASTER.md at the same package version. Verify access to all required resources. If anything is missing, ask me to attach or extract the package; do not claim readiness. Follow the setup wizard, preserve the original editorial workflow and approval gates, and ask for essential book details only. Do not install or modify files without my approval.",
+            "github": "Activate Book Creator Pro from https://github.com/Portable-AI-Systems/book-creator-pro.\nRead START.md, MANIFEST.json, MASTER.md, SETUP/WIZARD.md, SETUP/ENVIRONMENT_CHECK.md and PORTABLE/MASTER.md at commit 4113745961435e9de063e50d4e989e99d11dd0b5.\nStart the guided setup. Verify access before claiming readiness. Do not modify the repository.",
+            "skill_path": "SKILL.md",
+            "instructions_path": "INSTALL.md"
+          },
+          "quick_steps": [
+            "Download the universal ZIP using your authorized access and attach it to a compatible AI chat.",
+            "Use Copy Master Prompt to start guided setup if it does not appear automatically. Confirm that the AI can read the required files.",
+            "Define the reader and outcome, approve the outline, then request the first chapter. Save your actual drafts and state separately."
+          ],
+          "examples": [
+            {
+              "title": "Define your reader",
+              "prompt": "Help me turn my topic into a specific niche and a measurable reader outcome. Ask only for essential missing information."
+            },
+            {
+              "title": "Improve your outline",
+              "prompt": "Review the proposed outline against all 11 questions. Remove duplication, identify missing steps and preserve the reader's learning goal. Ask me to approve the revised outline."
+            },
+            {
+              "title": "Set the editorial style",
+              "prompt": "Use a practical, example-led style with concise explanations, accessible terminology and concrete steps. Keep terminology consistent across chapters."
+            },
+            {
+              "title": "Expand a chapter",
+              "prompt": "Expand the current section with a worked example, an explanation of the common mistakes and a practical exercise. Do not repeat existing text."
+            },
+            {
+              "title": "Review the manuscript",
+              "prompt": "Audit the supplied drafts for unsupported claims, incomplete chapters, inconsistent terminology and gaps in the approved reader outcome. Propose specific corrections."
+            }
+          ],
+          "compatibility": [
+            {
+              "title": "ChatGPT",
+              "text": "Attach the ZIP or extracted resources if file reading is supported."
+            },
+            {
+              "title": "Claude",
+              "text": "Use extracted resources or native Skill mode only if compatible."
+            },
+            {
+              "title": "Gemini",
+              "text": "Use extracted resources in a supported session."
+            },
+            {
+              "title": "Local AI agents",
+              "text": "Use a trusted local folder or an authorized repository."
+            }
+          ],
+          "faq": [
+            {
+              "title": "Does the master prompt work without the ZIP?",
+              "text": "No. It is an activation launcher for the original resources, not a standalone copy of the proprietary editorial engine. Attach the package or use authorized GitHub activation."
+            },
+            {
+              "title": "Can I install the Skill?",
+              "text": "The universal ZIP includes SKILL.md and its dependencies. Use native Skill mode only after checking host support; a separate SKILL.md file is not a complete installable Skill."
+            },
+            {
+              "title": "Can it write or export an entire book?",
+              "text": "It supports a chapter-by-chapter manuscript workflow. File export, exact word counts and context capacity depend on the host. Review all chapters before relying on them."
+            },
+            {
+              "title": "Can I resume in another AI?",
+              "text": "Save the actual STATE.json, outline and draft files. Reattach them with the same trusted Portable version and request /resume."
+            },
+            {
+              "title": "Is it certified or commercially licensed?",
+              "text": "No. This release is a private evaluation candidate. Independent host tests and redistribution rights remain pending; original terms restrict personal, non-commercial use."
+            }
+          ],
+          "version": "2.0.0-candidate.1",
+          "license": "Private evaluation · Personal, non-commercial use",
+          "author": "Emanuele BDC · EmaF205",
+          "status": "Candidate — not certified"
+        }
       },
       "download": {
         "access": "private",

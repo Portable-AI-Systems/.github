@@ -31,6 +31,13 @@ for(const slug of new Set([...previous.keys(),...repos.keys()])){
  if(q.quick_start!==undefined)p.presentation.quick_start=text(q.quick_start,30000);
  if(q.source_readme_sha!==undefined&&/^[a-f0-9]{40}$/.test(q.source_readme_sha))p.presentation.source_readme_sha=q.source_readme_sha;
  if(Array.isArray(q.sections))p.presentation.sections=q.sections.slice(0,30).map(s=>({title:text(s.title,180),text:text(s.text,30000)}));
+ if(q.sales!==undefined){
+ const s=q.sales;
+ const pairs=(a,first,second,limit=20)=>{if(!Array.isArray(a)||a.length>limit)throw Error('Invalid sales list');return a.map(x=>({[first]:text(x[first],300),[second]:text(x[second],15000)}));};
+ const a=s.activation;
+ const safePath=(v,expected)=>{if(v!==expected)throw Error('Invalid private reference');return v;};
+ p.presentation.sales={tagline:text(s.tagline,300),audience:text(s.audience),benefits:pairs(s.benefits,'title','text'),steps:pairs(s.steps,'title','text'),activation:{master:text(a.master,15000),github:text(a.github,15000),skill_path:safePath(a.skill_path,'SKILL.md'),instructions_path:safePath(a.instructions_path,'INSTALL.md')},quick_steps:strings(s.quick_steps),examples:pairs(s.examples,'title','prompt'),compatibility:pairs(s.compatibility,'title','text'),faq:pairs(s.faq,'title','text'),version:text(s.version,100),license:text(s.license,300),author:text(s.author,180),status:text(s.status,180)};
+ }
  const d=m.download||{},validName=typeof d.filename==='string'&&/^[A-Za-z0-9][A-Za-z0-9._-]*\.zip$/.test(d.filename);
  if(d.access==='private'&&visibility==='private'&&validName&&d.path==='DOWNLOAD/'+d.filename){p.download={access:'private',filename:d.filename,path:d.path};}
  if(d.access==='public'&&visibility==='public'&&d.redistribution_approved===true&&validName&&d.path==='DOWNLOAD/'+d.filename&&/^[a-f0-9]{64}$/i.test(d.sha256||'')){
