@@ -220,7 +220,7 @@
       "subtitle": "Audit, Fix and Validate AI Deliverables",
       "description": "Audit AI-generated reports, documents, code and prototypes against their actual requirements. Apply 95 evidence-based controls, identify material defects, correct authorized issues and review regressions before reaching a supported verdict.",
       "repository": "https://github.com/Portable-AI-Systems/ai-integrity-black-protocol",
-      "cover": "profile/ASSETS/ai-integrity-black-protocol.svg",
+      "cover": "profile/ASSETS/ai-integrity-black-protocol.png",
       "status": "candidate-private",
       "visibility": "private",
       "cover_kind": "product-cover",
