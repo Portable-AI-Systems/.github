@@ -1,6 +1,11 @@
 name: Synchronize Portable catalog
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-catalog.yml'
+      - 'scripts/**'
   schedule:
     - cron: '17,47 * * * *'
 permissions:
