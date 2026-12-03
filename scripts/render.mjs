@@ -1,3 +1,47 @@
+function renderMarkdown(markdown,p,E){
+ const inline=text=>{
+  const re=/\[(\*\*[^*\n]+\*\*|[^\]\n]+)\]\(([^)\s]+)\)|\*\*([^*\n]+)\*\*|`([^`\n]+)`/g;
+  let s="",pos=0;
+  for(const match of text.matchAll(re)){
+   s+=E(text.slice(pos,match.index));pos=match.index+match[0].length;
+   if(match[1]!==undefined){
+    const label=E(match[1].replace(/^\*\*|\*\*$/g,"")),url=match[2];
+    let href="",external=false;
+    if(/^#[a-z0-9-]+$/i.test(url))href=url;
+    else if(/^DOWNLOAD\/[A-Za-z0-9._-]+\.zip$/.test(url))href="#download";
+    else if(/^[A-Za-z0-9._-]+(?:\/[A-Za-z0-9._-]+)*$/.test(url)&&!url.split("/").includes("..")){href="https://github.com/Portable-AI-Systems/"+p.slug+"/blob/main/"+url;external=true;}
+    else if(/^https:\/\/(?:github\.com\/Portable-AI-Systems(?:\/[A-Za-z0-9._/-]*)?|linktr\.ee\/emaf205)$/.test(url)){href=url;external=true;}
+    s+=href?`<a href="${E(href)}"${external?' class="reference-link" title="External reference; repository access may be required"':""}>${label}${external?" ↗":""}</a>`:label;
+   }else if(match[3]!==undefined)s+="<strong>"+E(match[3])+"</strong>";
+   else s+="<code>"+E(match[4])+"</code>";
+  }
+  return s+E(text.slice(pos));
+ };
+ const lines=String(markdown||"").replace(/\r\n/g,"\n").split("\n"),out=[];
+ let i=0;
+ const split=row=>row.trim().replace(/^\||\|$/g,"").split("|").map(x=>x.trim());
+ const blockStart=s=>/^```|^#{1,6}\s|^\s*[-*]\s|^\s*\d+\.\s|^\s*\||^---$/.test(s);
+ while(i<lines.length){
+  const line=lines[i];if(!line.trim()){i++;continue;}
+  if(/^```/.test(line)){
+   const lang=line.slice(3).trim(),code=[];i++;
+   while(i<lines.length&&!/^```\s*$/.test(lines[i]))code.push(lines[i++]);
+   if(i===lines.length)throw Error("Unclosed code block "+p.slug);i++;
+   out.push(`<div class="prompt-box"><div class="prompt-bar"><span>${lang==="bash"?"Terminal command":"Copy-ready prompt"}</span><button type="button" class="copy-prompt" aria-label="Copy ${lang==="bash"?"command":"prompt"}">Copy</button></div><pre><code>${E(code.join("\n"))}</code></pre></div>`);continue;
+  }
+  if(/^\s*\|/.test(line)&&i+1<lines.length&&/^\s*\|[\s:|-]+\|\s*$/.test(lines[i+1])){
+   const headers=split(line);i+=2;const rows=[];
+   while(i<lines.length&&/^\s*\|/.test(lines[i]))rows.push(split(lines[i++]));
+   out.push(`<div class="table-scroll" tabindex="0" role="region" aria-label="Guide table"><table><thead><tr>${headers.map(x=>"<th scope=\"col\">"+inline(x)+"</th>").join("")}</tr></thead><tbody>${rows.map(row=>"<tr>"+row.map(x=>"<td>"+inline(x)+"</td>").join("")+"</tr>").join("")}</tbody></table></div>`);continue;
+  }
+  const h=line.match(/^#{1,6}\s+(.*)$/);if(h){out.push("<h3>"+inline(h[1])+"</h3>");i++;continue;}
+  if(/^---$/.test(line)){out.push("<hr>");i++;continue;}
+  const item=line.match(/^\s*(?:([-*])|(\d+)\.)\s+(.*)$/);
+  if(item){const ordered=!!item[2],tag=ordered?"ol":"ul",re=ordered?/^\s*\d+\.\s+(.*)$/:/^\s*[-*]\s+(.*)$/,items=[];while(i<lines.length&&re.test(lines[i]))items.push("<li>"+inline(lines[i++].match(re)[1])+"</li>");out.push("<"+tag+">"+items.join("")+"</"+tag+">");continue;}
+  const paragraph=[line];i++;while(i<lines.length&&lines[i].trim()&&!blockStart(lines[i]))paragraph.push(lines[i++]);out.push("<p>"+inline(paragraph.join(" "))+"</p>");
+ }
+ return out.join("\n");
+}
 function generate(catalog,covers,downloads={}){
  const E=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  if(catalog.schema_version!==1||!Array.isArray(catalog.products))throw Error("Unsupported catalog");
@@ -18,14 +62,15 @@ function generate(catalog,covers,downloads={}){
   return `<button type="button" class="primary" disabled>Download ZIP — not available</button><p class="access-note">No public ZIP has been approved and published for this product.</p>`;
  }
  function shell(title,desc,body,search=false){return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="${E(desc)}"><meta name="theme-color" content="#111111"><title>${E(title)}</title><link rel="stylesheet" href="/style.css">${search?'<script defer src="/search.js"></script>':""}</head><body><a class="skip" href="#content">Skip to content</a><header class="wrap mast"><a class="brand" href="/">PORTABLE / AI SYSTEMS</a><a href="/">All products</a></header><main class="wrap" id="content">${body}</main><footer class="wrap footer"><p>Made with ♥ in Milan by Emanuele BDC.</p><a href="/">The collection</a></footer></body></html>`;}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="${E(desc)}"><meta name="theme-color" content="#111111"><title>${E(title)}</title><link rel="stylesheet" href="/style.css">${search?'<script defer src="/search.js"></script>':'<script defer src="/copy.js"></script>'}</head><body><a class="skip" href="#content">Skip to content</a><header class="wrap mast"><a class="brand" href="/">PORTABLE / AI SYSTEMS</a><a href="/">All products</a></header><main class="wrap" id="content">${body}</main><footer class="wrap footer"><p>Made with ♥ in Milan by Emanuele BDC.</p><a href="/">The collection</a></footer></body></html>`;}
  const cards=ps.map(p=>`<article class="card" data-product><a class="cover" href="${U(p)}"><img src="${I(p)}" alt="${E(p.name)}" width="1920" height="1080" loading="lazy"></a><p class="meta">${E(S(p))}</p><h3><a href="${U(p)}">${E(p.name)}</a></h3><p class="subtitle">${E(p.subtitle)}</p><p class="description">${E(p.description)}</p><a class="open" href="${U(p)}">Explore product →</a></article>`).join("\n");
  out["index.html"]=shell("Portable AI Systems — Catalog","Explore specialized portable AI systems.",`<section class="hero"><p class="eyebrow">Independent AI systems · Milan, Italy</p><h1>Portable<br>AI Systems.</h1><p class="intro">Specialized AI tools. Practical workflows. One portable approach.</p></section><section class="library"><div class="tools"><div><h2>The collection</h2><p id="count" aria-live="polite">${ps.length} products</p></div><div class="search"><label for="query">Search products</label><input id="query" type="search" placeholder="Search the collection" autocomplete="off"></div></div><div class="grid">${cards}</div><p id="empty" hidden>No matching products.</p></section>`,true);
  for(const p of ps){
  const d=p.presentation||{},pending=p.status==="in-preparation";
  const avail=pending?"This product is in preparation. The information below describes the intended product, not a released implementation.":p.visibility==="private"?"This candidate is hosted privately. Public distribution and universal compatibility have not been established.":"Review the release information before using this product.";
- const extra=Array.isArray(d.sections)?d.sections.filter(s=>s&&typeof s.title==="string"&&typeof s.text==="string").map(s=>`<details><summary>${E(s.title)}</summary><p>${E(s.text)}</p></details>`).join(""):"";
- const body=`<nav class="crumb" aria-label="Breadcrumb"><a href="/">← All products</a></nav><section class="product-hero"><img class="product-cover" src="${I(p)}" alt="${E(p.name)}" width="1920" height="1080"><div class="product-info"><p class="meta">${E(S(p))}</p><h1>${E(p.name)}</h1><p class="product-subtitle">${E(p.subtitle)}</p><p class="product-description">${E(p.description)}</p>${download(p)}</div></section><section class="product-section"><h2>Overview</h2><p>${E(p.description)}</p><p>${E(avail)}</p></section><section class="product-section"><h2>Who it is for</h2><p>${E(d.audience||"Audience information is not yet available.")}</p></section><section class="product-section"><h2>${pending?"Planned capabilities":"Key capabilities"}</h2>${list(d.features)}</section><section class="product-section"><h2>${pending?"Planned workflow":"How it works"}</h2>${list(d.workflow,true)}</section><section class="product-section"><h2>${pending?"Intended outputs":"Expected outputs"}</h2>${list(d.outputs)}</section>${extra?`<section class="product-section"><h2>Product guide</h2>${extra}</section>`:""}<section class="product-section"><h2>Get the Portable</h2>${download(p)}</section><section class="product-section"><h2>Explore the collection</h2><div class="related">${ps.filter(q=>q.slug!==p.slug).map(q=>`<a class="related-link" href="${U(q)}">${E(q.name)} →</a>`).join("")}</div></section>`;
+ const extra=Array.isArray(d.sections)?d.sections.filter(s=>s&&typeof s.title==="string"&&typeof s.text==="string").map((s,i)=>`<details class="guide-section" id="guide-${i+1}"><summary>${E(s.title)}</summary><div class="guide-content">${renderMarkdown(s.text,p,E)}</div></details>`).join(""):"";
+ const defaultBody=`<nav class="crumb" aria-label="Breadcrumb"><a href="/">← All products</a></nav><section class="product-hero"><img class="product-cover" src="${I(p)}" alt="${E(p.name)}" width="1920" height="1080"><div class="product-info"><p class="meta">${E(S(p))}</p><h1>${E(p.name)}</h1><p class="product-subtitle">${E(p.subtitle)}</p><p class="product-description">${E(p.description)}</p>${download(p)}</div></section><section class="product-section"><h2>Overview</h2><p>${E(p.description)}</p><p>${E(avail)}</p></section><section class="product-section"><h2>Who it is for</h2><p>${E(d.audience||"Audience information is not yet available.")}</p></section><section class="product-section"><h2>${pending?"Planned capabilities":"Key capabilities"}</h2>${list(d.features)}</section><section class="product-section"><h2>${pending?"Planned workflow":"How it works"}</h2>${list(d.workflow,true)}</section><section class="product-section"><h2>${pending?"Intended outputs":"Expected outputs"}</h2>${list(d.outputs)}</section>${extra?`<section class="product-section"><h2>Product guide</h2>${extra}</section>`:""}<section class="product-section"><h2>Get the Portable</h2>${download(p)}</section><section class="product-section"><h2>Explore the collection</h2><div class="related">${ps.filter(q=>q.slug!==p.slug).map(q=>`<a class="related-link" href="${U(q)}">${E(q.name)} →</a>`).join("")}</div></section>`;
+ const body=d.quick_start&&extra?`<nav class="crumb" aria-label="Breadcrumb"><a href="/">← All products</a></nav><section class="product-hero"><img class="product-cover" src="${I(p)}" alt="${E(p.name)}" width="1920" height="1080"><div class="product-info"><p class="meta">${E(d.version_label||S(p))}</p><h1>${E(p.name)}</h1><p class="product-subtitle">${E(p.subtitle)}</p><p class="product-description">${E(p.description)}</p><a class="primary" href="#download">Get the Portable ↓</a> <a class="secondary" href="#quick-start">Quick Start ↓</a><p class="access-note">${E(avail)}</p></div></section><section class="product-section download-section" id="download"><h2>Download</h2>${download(p)}</section><section class="product-section" id="quick-start"><h2>Quick Start</h2><div class="guide-content">${renderMarkdown(d.quick_start,p,E)}</div></section><section class="product-section" id="user-guide"><div class="guide-heading"><div><p class="eyebrow">Complete User Guide</p><h2>Everything you need to get started.</h2></div><div class="guide-actions"><button type="button" data-guide-action="expand">Expand all</button><button type="button" data-guide-action="collapse">Collapse all</button></div></div><p>Open any section. Copy individual prompts or commands directly from the page. Links to private reference files require authorization.</p><div class="guide-list">${extra}</div><p id="copy-status" class="sr-only" aria-live="polite"></p></section><section class="product-section"><h2>Ready to start?</h2>${download(p)} <a class="secondary" href="#quick-start">Back to Quick Start ↑</a></section><section class="product-section"><h2>Explore the collection</h2><div class="related">${ps.filter(q=>q.slug!==p.slug).map(q=>`<a class="related-link" href="${U(q)}">${E(q.name)} →</a>`).join("")}</div></section>`:defaultBody;
  out["products/"+p.slug+"/index.html"]=shell(p.name+" — Portable AI Systems",p.description,body);
  }
  out["404.html"]=shell("Page not found — Portable AI Systems","Page not found.",'<section class="product-section"><h1>Page not found</h1><p><a href="/">Return to the collection →</a></p></section>');
