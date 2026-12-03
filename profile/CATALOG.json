@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "organization": "Portable-AI-Systems",
+  "products": [
+    {
+      "slug": "book-creator-pro",
+      "name": "Book Creator Pro",
+      "subtitle": "Write Complete Practical How-To Books",
+      "description": "Plan, write and revise structured practical books.",
+      "repository": "https://github.com/Portable-AI-Systems/book-creator-pro",
+      "cover": "profile/ASSETS/book-creator-pro.svg",
+      "status": "candidate-private",
+      "visibility": "private",
+      "cover_kind": "product-cover"
+    },
+    {
+      "slug": "ai-integrity-black-protocol",
+      "name": "AI Integrity Black Protocol",
+      "subtitle": "Audit, Fix and Validate AI Deliverables",
+      "description": "Review AI outputs using 95 evidence-based controls.",
+      "repository": "https://github.com/Portable-AI-Systems/ai-integrity-black-protocol",
+      "cover": "profile/ASSETS/ai-integrity-black-protocol.svg",
+      "status": "candidate-private",
+      "visibility": "private",
+      "cover_kind": "product-cover"
+    },
+    {
+      "slug": "app-prototype-builder",
+      "name": "App Prototype Builder",
+      "subtitle": "Turn Ideas Into Working Web App Prototypes",
+      "description": "Turn a product idea into a structured prototype workflow.",
+      "repository": "https://github.com/Portable-AI-Systems/app-prototype-builder",
+      "cover": "profile/ASSETS/app-prototype-builder.svg",
+      "status": "in-preparation",
+      "visibility": "public",
+      "cover_kind": "catalog-preview"
+    },
+    {
+      "slug": "dangerous-prompts",
+      "name": "Dangerous Prompts",
+      "subtitle": "Create Professional AI Prompts",
+      "description": "Design, refine and validate professional prompts.",
+      "repository": "https://github.com/Portable-AI-Systems/dangerous-prompts",
+      "cover": "profile/ASSETS/dangerous-prompts.svg",
+      "status": "in-preparation",
+      "visibility": "public",
+      "cover_kind": "catalog-preview"
+    },
+    {
+      "slug": "dna-character-factory",
+      "name": "DNA Character Factory",
+      "subtitle": "Create Specialized AI Characters and Agents",
+      "description": "Define specialized AI characters, assistants and agents.",
+      "repository": "https://github.com/Portable-AI-Systems/dna-character-factory",
+      "cover": "profile/ASSETS/dna-character-factory.svg",
+      "status": "in-preparation",
+      "visibility": "public",
+      "cover_kind": "catalog-preview"
+    },
+    {
+      "slug": "workshop-creator",
+      "name": "Workshop Creator",
+      "subtitle": "Design and Generate Interactive Learning Materials",
+      "description": "Design practical workshops and interactive learning resources.",
+      "repository": "https://github.com/Portable-AI-Systems/workshop-creator",
+      "cover": "profile/ASSETS/workshop-creator.svg",
+      "status": "in-preparation",
+      "visibility": "private",
+      "cover_kind": "catalog-preview"
+    },
+    {
+      "slug": "workshop-factory",
+      "name": "Workshop Factory",
+      "subtitle": "Create Interactive AI Learning Experiences",
+      "description": "Build structured AI-powered learning experiences.",
+      "repository": "https://github.com/Portable-AI-Systems/workshop-factory",
+      "cover": "profile/ASSETS/workshop-factory.svg",
+      "status": "in-preparation",
+      "visibility": "private",
+      "cover_kind": "catalog-preview"
+    }
+  ]
+}

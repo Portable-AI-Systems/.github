@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<title>Book Creator Pro — Write Complete Practical How-To Books</title>
+<desc>Premium editorial cover with warm paper, charcoal tones and an open book.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b0b0c"/><stop offset="1" stop-color="#34302b"/></linearGradient>
+<linearGradient id="paper" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#c5a77d"/><stop offset=".2" stop-color="#fff5df"/><stop offset=".85" stop-color="#e7d4b8"/><stop offset="1" stop-color="#9b7a56"/></linearGradient>
+<linearGradient id="gold" x1="0" x2="0.9" y1="0" y2="1"><stop stop-color="#f0d7ae"/><stop offset="1" stop-color="#aa794b"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#e5c199" stop-opacity=".28"/><stop offset="1" stop-color="#e5c199" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1920" height="1080" fill="url(#bg)"/>
+<ellipse cx="1450" cy="410" rx="720" ry="650" fill="url(#halo)"/>
+<path d="M1080 0L1440 0 1920 700 1920 1000Z" fill="#eac8a0" opacity=".045"/>
+<path d="M1570 0L1710 0 1920 290 1920 500Z" fill="#eac8a0" opacity=".08"/>
+<path d="M100 121H1820M100 956H1820" stroke="#b09b81" stroke-width="1.5" opacity=".55"/>
+<g fill="#f3eddf" font-family="Helvetica,Arial,sans-serif">
+<text x="100" y="87" font-size="29" font-weight="600" letter-spacing="6">PORTABLE AI SYSTEMS</text>
+<text x="1820" y="87" text-anchor="end" font-size="25" letter-spacing="3">01 / EDITORIAL</text>
+</g>
+<g font-family="Georgia,Times New Roman,serif" font-weight="400" fill="#f8f2e7">
+<text x="92" y="315" font-size="170" letter-spacing="-8">BOOK</text>
+<text x="92" y="485" font-size="170" letter-spacing="-8">CREATOR</text>
+<text x="92" y="655" font-size="170" letter-spacing="-8" fill="url(#gold)">PRO</text>
+</g>
+<path d="M100 708H252" stroke="#cda16f" stroke-width="5"/>
+<g font-family="Georgia,Times New Roman,serif" font-size="46" fill="#eee7d8">
+<text x="100" y="797">Write Complete Practical</text><text x="100" y="851">How-To Books.</text>
+</g>
+<g transform="translate(1010 236)">
+<ellipse cx="375" cy="555" rx="460" ry="53" fill="#090909" opacity=".62"/>
+<path d="M-25 127 Q160 72 375 177 Q565 70 766 124 L814 524 Q565 470 375 567 Q165 474 -76 526Z" fill="#151414" stroke="#6b5540" stroke-width="5"/>
+<path d="M0 104 Q172 55 375 177 L375 546 Q175 454 -43 501Z" fill="#a88a64"/>
+<path d="M375 177 Q564 61 741 104 L787 501 Q567 454 375 546Z" fill="#a88a64"/>
+<g fill="none" stroke="#5d4834" stroke-width="1.5" opacity=".7">
+<path d="M-38 494 Q175 443 375 537 Q565 443 782 494M-35 487 Q175 436 375 530 Q565 436 779 487M-32 480 Q175 429 375 523 Q565 429 776 480"/>
+</g>
+<path d="M8 87 Q176 33 375 166 L375 521 Q178 424 -34 476Z" fill="url(#paper)"/>
+<path d="M375 166 Q570 37 734 87 L776 476 Q568 424 375 521Z" fill="url(#paper)"/>
+<path d="M375 167V521" stroke="#765c42" stroke-width="3"/>
+<g transform="translate(60 146) rotate(7)" fill="#322820">
+<text x="0" y="0" font-family="Georgia,serif" font-size="34" font-weight="bold">The practical guide.</text>
+<path d="M0 21H224" stroke="#8f6e4a" stroke-width="2"/>
+<g opacity=".55"><rect x="0" y="54" width="224" height="3"/><rect x="0" y="70" width="202" height="3"/><rect x="0" y="86" width="218" height="3"/><rect x="0" y="102" width="186" height="3"/><rect x="0" y="134" width="217" height="3"/><rect x="0" y="150" width="202" height="3"/><rect x="0" y="166" width="224" height="3"/><rect x="0" y="182" width="190" height="3"/><rect x="0" y="214" width="216" height="3"/><rect x="0" y="230" width="179" height="3"/></g>
+</g>
+<g transform="translate(425 162) rotate(-8)" fill="#322820">
+<text x="0" y="0" font-family="Georgia,serif" font-size="29">From idea to book</text>
+<g font-family="Helvetica,Arial,sans-serif" font-size="19">
+<circle cx="13" cy="49" r="13" fill="none" stroke="#6b5140"/><text x="8" y="55">1</text><text x="38" y="56">Plan</text>
+<circle cx="13" cy="108" r="13" fill="none" stroke="#6b5140"/><text x="8" y="114">2</text><text x="38" y="115">Write</text>
+<circle cx="13" cy="167" r="13" fill="none" stroke="#6b5140"/><text x="8" y="173">3</text><text x="38" y="174">Revise</text>
+</g><g stroke="#79634c" opacity=".5" stroke-width="2"><path d="M38 68H221M38 78H198M38 127H221M38 137H207M38 186H221M38 196H187"/></g>
+</g>
+<path d="M370 515 Q391 580 441 594 L430 573 452 563 Q403 551 387 516" fill="#a77748"/>
+</g>
+<g fill="#c6b8a2" font-family="Helvetica,Arial,sans-serif" font-size="25" letter-spacing="3">
+<text x="100" y="1018">EMANUELE BDC / MILAN</text><text x="1820" y="1018" text-anchor="end">UNIVERSAL PORTABLE / 02</text>
+</g></svg>
