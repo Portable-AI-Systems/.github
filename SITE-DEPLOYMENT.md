@@ -1,10 +1,2 @@
-# Cloudflare catalog deployment
-
-The production Worker is portable-ai-catalog. Import Portable-AI-Systems/.github, branch main, no build command, root /, deploy command:
-```sh
-npx wrangler deploy --assets=./site --name=portable-ai-catalog --compatibility-date=2026-12-03
-```
-
-For Pages instead, set output directory site with no build command.
-
-Catalog source: profile/CATALOG.json. Covers: profile/ASSETS/. The site reads the public catalog at runtime. Homepage cards link to /product.html?id=<slug>; each valid catalog entry automatically has a dedicated product page without adding HTML files. New entries must use a unique slug, matching GitHub repository URL and SVG cover path. Gino 2077 is excluded. Private product contents, guides and archives are never mirrored into the public website. Product links open the corresponding repository with its existing GitHub access controls. GitHub raw caching and network access may affect freshness; if unavailable the site links to GitHub. No credentials in the site.
+# Static product catalog
+Production Worker: portable-ai-catalog. GitHub is the editorial source; Cloudflare serves only generated static assets from site/. Each product has a standalone HTML landing page at /products/<slug>/ with local CSS and images. No runtime requests to GitHub. Run node scripts/build.mjs after updating profile/CATALOG.json and profile/ASSETS/ and commit the generated site. The current Worker deployment command is unchanged. For public ZIPs, use an explicitly approved public package placed in profile/DOWNLOADS/<slug>/<filename>. Private packages remain on private GitHub and require authorized access. Preview products do not have a working ZIP. Never mirror private source or unapproved ZIPs. Gino 2077 is excluded. Additional editorial sections can be supplied as presentation.sections (array of title/text objects).
