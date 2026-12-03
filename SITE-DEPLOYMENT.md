@@ -18,3 +18,7 @@ Production Worker: portable-ai-catalog. Repository Portable-AI-Systems/.github, 
 npx wrangler deploy --assets=./site --name=portable-ai-catalog --compatibility-date=2026-12-03
 
 For manual updates run node scripts/sync.mjs && node scripts/build.mjs and commit changes. Never publish private source, guides or ZIPs unless their public release is expressly approved.
+
+## Shared product-page standard
+
+The product repository is the editorial source. A root README.md is mandatory: a complete Product Super Guide for a released candidate, or an explicitly marked catalog edition when the runtime is not available in that repository. CATALOG_PUBLIC/PRODUCT.json is the only structured input for public page generation. Its existing audience, capabilities, workflow, outputs, quick-start and guide sections automatically render the same sales-page layout. A full presentation.sales object may supply richer copy and real activation resources when those resources exist and access is authorized. A catalog edition renders unavailable ZIP, Skill and activation controls disabled; it never links to missing runtime files. Do not copy private source into public repositories. Existing covers are preserved; new or replaced artwork requires approval. Target cover variants are PNG, WebP and SVG; do not claim a missing variant exists. Gino 2077 remains excluded pending a separately authorized product repository and public metadata. The synchronized generated site is not a separate editorial source.
