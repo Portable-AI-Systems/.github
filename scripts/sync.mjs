@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {sourceCover,validateCover,maxRaster} from './covers.mjs';
 const org='Portable-AI-Systems';
 const catalog=JSON.parse(await fs.readFile('profile/CATALOG.json','utf8'));
 const token=process.env.CATALOG_READ_TOKEN||'';
@@ -23,10 +24,24 @@ for(const slug of new Set([...previous.keys(),...repos.keys()])){
  const m=JSON.parse(bytes.toString('utf8'));
  if(m.publish===false)continue;
  if(m.schema_version!==1||m.publish!==true||m.slug!==slug)throw Error('Invalid public manifest '+slug);
- const cover=(await file(slug,ref,'CATALOG_PUBLIC/COVER.svg')).toString('utf8');
- if(!/<svg\b/i.test(cover)||cover.length>1000000||/<(?:script|foreignObject|iframe|object|embed|animate|set)\b|<!DOCTYPE|<!ENTITY|\bon\w+\s*=|(?:href|src)\s*=\s*['"]\s*(?!#)[^'"]+|url\s*\(\s*['"]?\s*(?!#)/i.test(cover))throw Error('Unsafe cover '+slug);
+ const coverPath=m.cover_path===undefined?'CATALOG_PUBLIC/COVER.svg':m.cover_path;
+ const ext=sourceCover(coverPath);
+ let cover;
+ if(ext==='svg'){
+  cover=validateCover(ext,(await file(slug,ref,coverPath)).toString('utf8'));
+ }else{
+  if(typeof m.cover_sha256!=='string'||!/^[a-f0-9]{64}$/i.test(m.cover_sha256))throw Error('Missing raster cover digest '+slug);
+  const endpoint='/repos/'+org+'/'+slug+'/contents/'+coverPath.split('/').map(encodeURIComponent).join('/')+'?ref='+encodeURIComponent(ref);
+  const meta=await api(endpoint);
+  if(meta.type!=='file'||!Number.isInteger(meta.size)||meta.size<24||meta.size>maxRaster)throw Error('Invalid cover size '+slug);
+  const response=await fetch('https://api.github.com'+endpoint,{headers:{...headers,Accept:'application/vnd.github.raw+json'},signal:AbortSignal.timeout(60000)});
+  if(!response.ok)throw Error('Cover fetch failed '+slug);
+  const raw=Buffer.from(await response.arrayBuffer());
+  if(raw.length!==meta.size||createHash('sha256').update(raw).digest('hex')!==m.cover_sha256.toLowerCase())throw Error('Cover digest mismatch '+slug);
+  cover=validateCover(ext,raw);
+ }
  const q=m.presentation||{},visibility=r.private?'private':'public';
- const p={slug,name:text(m.name,180),subtitle:text(m.subtitle,300),description:text(m.description),repository:'https://github.com/'+org+'/'+slug,cover:'profile/ASSETS/'+slug+'.svg',status:text(m.status,80),visibility,cover_kind:m.status==='in-preparation'?'catalog-preview':'product-cover',presentation:{audience:text(q.audience),features:strings(q.features),workflow:strings(q.workflow),outputs:strings(q.outputs)},download:{access:'unavailable'}};
+ const p={slug,name:text(m.name,180),subtitle:text(m.subtitle,300),description:text(m.description),repository:'https://github.com/'+org+'/'+slug,cover:'profile/ASSETS/'+slug+'.'+ext,status:text(m.status,80),visibility,cover_kind:m.status==='in-preparation'?'catalog-preview':'product-cover',presentation:{audience:text(q.audience),features:strings(q.features),workflow:strings(q.workflow),outputs:strings(q.outputs)},download:{access:'unavailable'}};
  if(q.version_label!==undefined)p.presentation.version_label=text(q.version_label,300);
  if(q.quick_start!==undefined)p.presentation.quick_start=text(q.quick_start,30000);
  if(q.source_readme_sha!==undefined&&/^[a-f0-9]{40}$/.test(q.source_readme_sha))p.presentation.source_readme_sha=q.source_readme_sha;

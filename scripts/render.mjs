@@ -1,3 +1,4 @@
+import {coverExtension} from './covers.mjs';
 function renderMarkdown(markdown,p,E){
  const inline=text=>{
   const re=/\[(\*\*[^*\n]+\*\*|[^\]\n]+)\]\(([^)\s]+)\)|\*\*([^*\n]+)\*\*|`([^`\n]+)`/g;
@@ -67,8 +68,8 @@ function generate(catalog,covers,downloads={}){
  const E=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  if(catalog.schema_version!==1||!Array.isArray(catalog.products))throw Error("Unsupported catalog");
  const ps=catalog.products.filter(p=>p.slug!=="gino-2077"), seen=new Set(),out={};
- for(const p of ps){if(!/^[a-z0-9][a-z0-9-]*$/.test(p.slug)||seen.has(p.slug)||p.cover!=="profile/ASSETS/"+p.slug+".svg"||typeof p.name!=="string"||typeof p.description!=="string"||typeof p.subtitle!=="string"||typeof p.status!=="string"||!["private","public"].includes(p.visibility)||!covers[p.slug])throw Error("Invalid entry "+p.slug);seen.add(p.slug);out["assets/"+p.slug+".svg"]=covers[p.slug];}
- const U=p=>"/products/"+p.slug+"/", I=p=>"/assets/"+p.slug+".svg";
+ for(const p of ps){if(!/^[a-z0-9][a-z0-9-]*$/.test(p.slug)||seen.has(p.slug)||typeof p.name!=="string"||typeof p.description!=="string"||typeof p.subtitle!=="string"||typeof p.status!=="string"||!["private","public"].includes(p.visibility)||!covers[p.slug])throw Error("Invalid entry "+p.slug);seen.add(p.slug);out["assets/"+p.slug+"."+coverExtension(p.slug,p.cover)]=covers[p.slug];}
+ const U=p=>"/products/"+p.slug+"/", I=p=>"/assets/"+p.slug+"."+coverExtension(p.slug,p.cover);
  const S=p=>p.status==="in-preparation"?"In preparation":p.status.startsWith("candidate")?"Candidate":p.status;
  const list=(items,ordered=false)=>{const t=ordered?"ol":"ul";return `<${t} class="feature-list">${(Array.isArray(items)?items:[]).map(x=>"<li>"+E(x)+"</li>").join("")}</${t}>`;};
  function download(p){
