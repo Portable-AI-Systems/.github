@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "publish": true,
+  "slug": "workshop-factory",
+  "type": "PORTABLE-SYSTEMS",
+  "name": "Workshop Factory",
+  "subtitle": "Create Interactive AI Learning Experiences",
+  "description": "Turn a learning goal into a practical mission with starter materials, a sequence of AI prompts and a self-directed HTML workshop or classroom presentation when the host supports export.",
+  "cover": "COVER.png",
+  "status": "in-preparation",
+  "version": "In preparation · Private candidate 1.0.1",
+  "license": "Private evaluation only; public package distribution not approved",
+  "author": "Emanuele BDC · EmaF205",
+  "audience": "Educators, facilitators and AI trainers designing hands-on sessions with a concrete final artifact.",
+  "features": [
+    "Choose NARRATIVE for self-directed work or CLASSROOM for projection.",
+    "Define one final artifact and sequence the activities around it.",
+    "Prepare starter materials, a first prompt and later recovery checks.",
+    "Export the workshop and its supporting assets when the host supports files."
+  ],
+  "benefits": [],
+  "workflow": [
+    "Describe the audience, timing and one tangible final artifact.",
+    "Choose NARRATIVE or CLASSROOM and validate the starter materials.",
+    "Review the prompt chain, quality checks and export before assigning the workshop."
+  ],
+  "steps": [],
+  "outputs": [
+    "Learning experience plan",
+    "Guided activities",
+    "Learning outcomes"
+  ],
+  "quick_start": [],
+  "examples": [
+    {
+      "title": "Illustrative request",
+      "prompt": "NARRATIVE — Plan a 60-minute workshop for junior architects. The final artifact is a project brief. Use fictional client materials and add a check after each step."
+    }
+  ],
+  "compatibility": [],
+  "faq": [],
+  "guide_sections": [
+    {
+      "title": "Who it is for",
+      "text": "Educators, facilitators and AI trainers designing hands-on sessions with a concrete final artifact."
+    },
+    {
+      "title": "What it does",
+      "text": "- Choose NARRATIVE for self-directed work or CLASSROOM for projection.\n- Define one final artifact and sequence the activities around it.\n- Prepare starter materials, a first prompt and later recovery checks.\n- Export the workshop and its supporting assets when the host supports files."
+    },
+    {
+      "title": "From brief to result",
+      "text": "1. Describe the audience, timing and one tangible final artifact.\n2. Choose NARRATIVE or CLASSROOM and validate the starter materials.\n3. Review the prompt chain, quality checks and export before assigning the workshop."
+    },
+    {
+      "title": "Expected outputs",
+      "text": "- Learning experience plan\n- Guided activities\n- Learning outcomes"
+    },
+    {
+      "title": "Compatibility and limits",
+      "text": "A separate AI chat is needed for the exercises. HTML generation, export and browser validation require host tools. No LMS integration or learner outcomes are guaranteed."
+    }
+  ],
+  "public_release_approved": false,
+  "resources": {}
+}

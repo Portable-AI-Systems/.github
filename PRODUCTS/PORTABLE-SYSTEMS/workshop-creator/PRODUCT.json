@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "publish": true,
+  "slug": "workshop-creator",
+  "type": "PORTABLE-SYSTEMS",
+  "name": "Workshop Creator",
+  "subtitle": "Design and Generate Interactive Learning Materials",
+  "description": "Turn one approved Workshop DNA into the learning materials you choose: a hands-on lesson, slides, an ebook, a landing page, a web guide or images.",
+  "cover": "COVER.png",
+  "status": "in-preparation",
+  "version": "In preparation · Private candidate 3.1.1",
+  "license": "Private evaluation only; public package distribution not approved",
+  "author": "Emanuele BDC · EmaF205",
+  "audience": "Educators and course creators who want consistent materials from one teaching brief.",
+  "features": [
+    "Start with an adaptive interview and approve the Workshop DNA.",
+    "Select one of six independent delivery modes.",
+    "Review the selected output before release.",
+    "Resume with the saved DNA and project state in a compatible host."
+  ],
+  "benefits": [],
+  "workflow": [
+    "Share a teaching idea, audience and expected learning outcome.",
+    "Approve the proposed Workshop DNA.",
+    "Choose one format, then review the preview before release."
+  ],
+  "steps": [],
+  "outputs": [
+    "Workshop outline",
+    "Activity instructions",
+    "Learning materials"
+  ],
+  "quick_start": [],
+  "examples": [
+    {
+      "title": "Illustrative request",
+      "prompt": "Vorrei insegnare a un gruppo di architetti a confrontare tre preventivi con ChatGPT. Inizia dalle domande del brief, senza generare ancora materiali."
+    }
+  ],
+  "compatibility": [],
+  "faq": [],
+  "guide_sections": [
+    {
+      "title": "Who it is for",
+      "text": "Educators and course creators who want consistent materials from one teaching brief."
+    },
+    {
+      "title": "What it does",
+      "text": "- Start with an adaptive interview and approve the Workshop DNA.\n- Select one of six independent delivery modes.\n- Review the selected output before release.\n- Resume with the saved DNA and project state in a compatible host."
+    },
+    {
+      "title": "From brief to result",
+      "text": "1. Share a teaching idea, audience and expected learning outcome.\n2. Approve the proposed Workshop DNA.\n3. Choose one format, then review the preview before release."
+    },
+    {
+      "title": "Expected outputs",
+      "text": "- Workshop outline\n- Activity instructions\n- Learning materials"
+    },
+    {
+      "title": "Compatibility and limits",
+      "text": "Real PDFs, images and files depend on host tools. Exact reproduction of canonical styles requires authorized references. Independent runtime and extension tests are pending."
+    }
+  ],
+  "public_release_approved": false,
+  "resources": {}
+}

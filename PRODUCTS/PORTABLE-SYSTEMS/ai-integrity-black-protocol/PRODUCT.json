@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "publish": true,
+  "slug": "ai-integrity-black-protocol",
+  "type": "PORTABLE-SYSTEMS",
+  "name": "AI Integrity Black Protocol",
+  "subtitle": "Audit, Fix and Validate AI Deliverables",
+  "description": "Audit AI-generated reports, documents, code and prototypes against their actual requirements. Apply 95 evidence-based controls, identify material defects, correct authorized issues and review regressions before reaching a supported verdict.",
+  "cover": "COVER.png",
+  "status": "candidate-private",
+  "version": "2.0.0-candidate.1",
+  "license": "Private evaluation · Public and commercial redistribution rights unverified",
+  "author": "Emanuele BDC · EmaF205",
+  "audience": "AI users, educators, editors, developers and product teams who need to check important AI-generated work before relying on it.",
+  "features": [
+    "95 evidence-based review controls.",
+    "Identify errors, omissions and unsupported claims.",
+    "Review authorized corrections and regressions."
+  ],
+  "benefits": [
+    {
+      "title": "Reconstruct the real requirements",
+      "text": "Map the original brief and constraints to concrete evidence in the deliverable."
+    },
+    {
+      "title": "Apply all 95 controls",
+      "text": "Use the complete matrix in order and record applicability, status and evidence."
+    },
+    {
+      "title": "Challenge weak outputs",
+      "text": "Identify unsupported claims, omissions, edge cases and material defects."
+    },
+    {
+      "title": "Correct only what is authorized",
+      "text": "Revise the approved scope and preserve unaffected content."
+    },
+    {
+      "title": "Verify before accepting",
+      "text": "Check regressions and return one evidence-based verdict. Distinguish missing evidence from actual passes."
+    }
+  ],
+  "workflow": [
+    "Identify the deliverable and acceptance criteria.",
+    "Audit the evidence and record findings.",
+    "Correct authorized issues and reassess the result."
+  ],
+  "steps": [
+    {
+      "title": "Define the scope",
+      "text": "Supply the deliverable, original requirements and supporting evidence; choose audit-only or authorized correction."
+    },
+    {
+      "title": "Audit and stress test",
+      "text": "Apply the complete 95-control matrix and verify claims or functionality using actual available tools."
+    },
+    {
+      "title": "Reassess and conclude",
+      "text": "Correct only when authorized, check regressions and deliver findings with one supported verdict; maximum three complete cycles."
+    }
+  ],
+  "outputs": [
+    "Requirement and evidence map",
+    "95-control audit ledger and prioritized findings",
+    "Correction and regression evidence",
+    "One evidence-based verdict"
+  ],
+  "quick_start": [
+    "Download the universal ZIP with authorized GitHub access and attach it to a compatible AI chat.",
+    "Use Copy Master Prompt if setup does not appear. Confirm the full matrix is accessible.",
+    "Supply the deliverable, original brief and evidence. Choose audit-only or explicitly authorize corrections."
+  ],
+  "examples": [
+    {
+      "title": "Audit a report",
+      "prompt": "AUDIT this report against the supplied brief and sources. Return the complete ledger and an evidence-based verdict. Do not edit."
+    },
+    {
+      "title": "Verify an application",
+      "prompt": "AUDIT AND FIX the attached HTML copy. Verify navigation and rerun affected tests if supported. Do not publish."
+    },
+    {
+      "title": "Check calculations",
+      "prompt": "STRESS TEST the spreadsheet against the source data. Distinguish verified formulas from unverified results."
+    },
+    {
+      "title": "Review a presentation",
+      "prompt": "AUDIT these slides for missing requirements, inaccurate claims and unreadable text. Distinguish actual rendering from text inspection."
+    },
+    {
+      "title": "Review subsequent deliverables",
+      "prompt": "ACTIVATE AI INTEGRITY BLACK PROTOCOL for this conversation. Review subsequent deliverables within available context; do not make unauthorized changes."
+    }
+  ],
+  "compatibility": [
+    {
+      "title": "ChatGPT",
+      "text": "Use the ZIP or extracted resources in a supported session."
+    },
+    {
+      "title": "Claude",
+      "text": "Use extracted resources or native Skill mode only if compatible."
+    },
+    {
+      "title": "Gemini",
+      "text": "Use extracted resources in a supported session."
+    },
+    {
+      "title": "Local AI agents",
+      "text": "Use a trusted local folder or authorized repository. Actual tools and permissions determine verification capabilities."
+    }
+  ],
+  "faq": [
+    {
+      "title": "Does it automatically fix errors?",
+      "text": "No. Audit-only is read-only. Corrections require explicit authorization."
+    },
+    {
+      "title": "Can it guarantee a perfect result?",
+      "text": "No. Every pass needs evidence; unexecuted tests and unknowns remain distinct. Independent certification is not implied."
+    },
+    {
+      "title": "What do I receive?",
+      "text": "A requirement map, complete audit ledger, prioritized findings and one supported verdict; corrections and regression evidence when authorized and feasible."
+    },
+    {
+      "title": "Can I install the Skill separately?",
+      "text": "SKILL.md is an entrypoint, not a complete standalone installation. Retain all required resources and verify native host support."
+    }
+  ],
+  "guide_sections": [],
+  "public_release_approved": false,
+  "resources": {}
+}

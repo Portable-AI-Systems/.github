@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "publish": false,
+  "slug": "example-product",
+  "type": "PORTABLE-SYSTEMS",
+  "name": "Product name",
+  "subtitle": "Short benefit",
+  "description": "What the product does",
+  "cover": "COVER.svg",
+  "status": "in-preparation",
+  "version": "0.1.0-candidate",
+  "license": "Public redistribution not approved",
+  "author": "Emanuele BDC · EmaF205",
+  "audience": "Intended users",
+  "features": [
+    "Main capability"
+  ],
+  "benefits": [],
+  "workflow": [
+    "First step"
+  ],
+  "steps": [],
+  "outputs": [
+    "Expected output"
+  ],
+  "quick_start": [],
+  "examples": [],
+  "compatibility": [],
+  "faq": [],
+  "guide_sections": [],
+  "public_release_approved": false,
+  "resources": {}
+}

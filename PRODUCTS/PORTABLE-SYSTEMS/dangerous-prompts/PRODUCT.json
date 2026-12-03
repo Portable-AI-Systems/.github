@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "publish": true,
+  "slug": "dangerous-prompts",
+  "type": "PORTABLE-SYSTEMS",
+  "name": "Dangerous Prompts",
+  "subtitle": "Create Professional AI Prompts",
+  "description": "Turn an idea or draft into a standalone professional prompt. Define its inputs, workflow, output and quality checks before handing it to another AI assistant.",
+  "cover": "COVER.png",
+  "status": "in-preparation",
+  "version": "In preparation · Private candidate 1.0.1",
+  "license": "Private evaluation only; public package distribution not approved",
+  "author": "Emanuele BDC · EmaF205",
+  "audience": "Trainers, consultants, creators and teams creating reusable prompt products.",
+  "features": [
+    "Use CREATE to produce a new prompt from a brief.",
+    "Use OPTIMIZE to preserve valid requirements while repairing a draft.",
+    "Use INSPIRE to explore different prompt ideas before choosing one.",
+    "Get a copy-ready prompt with usage instructions and checks."
+  ],
+  "benefits": [],
+  "workflow": [
+    "Choose CREATE, OPTIMIZE or INSPIRE.",
+    "Provide the audience, intended result and relevant source material.",
+    "Review the proposed direction before using the final prompt."
+  ],
+  "steps": [],
+  "outputs": [
+    "Prompt drafts",
+    "Refined instructions",
+    "Review criteria"
+  ],
+  "quick_start": [],
+  "examples": [
+    {
+      "title": "Illustrative request",
+      "prompt": "CREATE — Turn interview transcripts into source-grounded case studies. Propose three names, then wait for my choice before drafting."
+    }
+  ],
+  "compatibility": [],
+  "faq": [],
+  "guide_sections": [
+    {
+      "title": "Who it is for",
+      "text": "Trainers, consultants, creators and teams creating reusable prompt products."
+    },
+    {
+      "title": "What it does",
+      "text": "- Use CREATE to produce a new prompt from a brief.\n- Use OPTIMIZE to preserve valid requirements while repairing a draft.\n- Use INSPIRE to explore different prompt ideas before choosing one.\n- Get a copy-ready prompt with usage instructions and checks."
+    },
+    {
+      "title": "From brief to result",
+      "text": "1. Choose CREATE, OPTIMIZE or INSPIRE.\n2. Provide the audience, intended result and relevant source material.\n3. Review the proposed direction before using the final prompt."
+    },
+    {
+      "title": "Expected outputs",
+      "text": "- Prompt drafts\n- Refined instructions\n- Review criteria"
+    },
+    {
+      "title": "Compatibility and limits",
+      "text": "Research and real tests require host tools. No independent cross-model certification, app installation or automatic publication is claimed."
+    }
+  ],
+  "public_release_approved": false,
+  "resources": {}
+}

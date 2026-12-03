@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "publish": true,
+  "slug": "dna-character-factory",
+  "type": "PORTABLE-SYSTEMS",
+  "name": "DNA Character Factory",
+  "subtitle": "Create Specialized AI Characters and Agents",
+  "description": "Design a reusable AI specialist from a problem, brief or existing character. Define its mission, knowledge, actions and limits before building a portable character environment.",
+  "cover": "COVER.png",
+  "status": "in-preparation",
+  "version": "In preparation · Private candidate 1.0.1",
+  "license": "Private evaluation only; public package distribution not approved",
+  "author": "Emanuele BDC · EmaF205",
+  "audience": "Trainers, consultants and creators designing AI specialists, mentors and fictional characters.",
+  "features": [
+    "Establish the audience, problem and desired result.",
+    "Research the role when source access is available.",
+    "Approve a character DNA before building the operating environment.",
+    "Plan the character card, activation text, essential skills and quality checks."
+  ],
+  "benefits": [],
+  "workflow": [
+    "Give the role a specific audience and a repeatable job.",
+    "Review the proposed identity, knowledge and actions.",
+    "Approve the DNA and request a small end-to-end trial before export."
+  ],
+  "steps": [],
+  "outputs": [
+    "Character profile",
+    "Capability description",
+    "Operating instructions"
+  ],
+  "quick_start": [],
+  "examples": [
+    {
+      "title": "Illustrative request",
+      "prompt": "Design a specialist who helps independent architects organize supplier quotes. Start with discovery and a preliminary DNA card. Do not build until I approve it."
+    }
+  ],
+  "compatibility": [],
+  "faq": [],
+  "guide_sections": [
+    {
+      "title": "Who it is for",
+      "text": "Trainers, consultants and creators designing AI specialists, mentors and fictional characters."
+    },
+    {
+      "title": "What it does",
+      "text": "- Establish the audience, problem and desired result.\n- Research the role when source access is available.\n- Approve a character DNA before building the operating environment.\n- Plan the character card, activation text, essential skills and quality checks."
+    },
+    {
+      "title": "From brief to result",
+      "text": "1. Give the role a specific audience and a repeatable job.\n2. Review the proposed identity, knowledge and actions.\n3. Approve the DNA and request a small end-to-end trial before export."
+    },
+    {
+      "title": "Expected outputs",
+      "text": "- Character profile\n- Capability description\n- Operating instructions"
+    },
+    {
+      "title": "Compatibility and limits",
+      "text": "Research, images, files and ZIPs depend on host permissions and tools. The factory does not guarantee persistent memory, independent execution or automatic publishing."
+    }
+  ],
+  "public_release_approved": false,
+  "resources": {}
+}

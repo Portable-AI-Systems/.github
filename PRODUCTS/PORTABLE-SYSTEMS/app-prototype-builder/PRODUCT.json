@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "publish": true,
+  "slug": "app-prototype-builder",
+  "type": "PORTABLE-SYSTEMS",
+  "name": "App Prototype Builder",
+  "subtitle": "Turn Ideas Into Working Web App Prototypes",
+  "description": "Turn an app idea or an existing project configuration into an approved blueprint and a V1 web prototype, with a run guide and an acceptance checklist when the host supports delivery.",
+  "cover": "COVER.png",
+  "status": "in-preparation",
+  "version": "In preparation · Private candidate 1.0.1",
+  "license": "Private evaluation only; public package distribution not approved",
+  "author": "Emanuele BDC · EmaF205",
+  "audience": "Solo makers, product teams, educators and designers building client-side web prototypes.",
+  "features": [
+    "Start fast or complete the guided specification.",
+    "Import a PROJECT_CONFIG.json or export a reusable project specification.",
+    "Catch target and architecture conflicts before approving the blueprint.",
+    "Generate a V1 prototype, run instructions and an acceptance checklist when supported."
+  ],
+  "benefits": [],
+  "workflow": [
+    "Start with an app brief or import PROJECT_CONFIG.json.",
+    "Review the required features, constraints and proposed runtime.",
+    "Approve the blueprint, then ask for the prototype and acceptance checks."
+  ],
+  "steps": [],
+  "outputs": [
+    "Product brief",
+    "Prototype specification",
+    "Planned web prototype"
+  ],
+  "quick_start": [],
+  "examples": [
+    {
+      "title": "Illustrative request",
+      "prompt": "/fast — Design an offline, single-page checklist for site inspections. Use only vanilla HTML, CSS and JavaScript. Show me the blueprint before generating any code."
+    }
+  ],
+  "compatibility": [],
+  "faq": [],
+  "guide_sections": [
+    {
+      "title": "Who it is for",
+      "text": "Solo makers, product teams, educators and designers building client-side web prototypes."
+    },
+    {
+      "title": "What it does",
+      "text": "- Start fast or complete the guided specification.\n- Import a PROJECT_CONFIG.json or export a reusable project specification.\n- Catch target and architecture conflicts before approving the blueprint.\n- Generate a V1 prototype, run instructions and an acceptance checklist when supported."
+    },
+    {
+      "title": "From brief to result",
+      "text": "1. Start with an app brief or import PROJECT_CONFIG.json.\n2. Review the required features, constraints and proposed runtime.\n3. Approve the blueprint, then ask for the prototype and acceptance checks."
+    },
+    {
+      "title": "Expected outputs",
+      "text": "- Product brief\n- Prototype specification\n- Planned web prototype"
+    },
+    {
+      "title": "Compatibility and limits",
+      "text": "Browser verification, actual file creation and ZIP export require host tools. A delivered source block is not evidence that the app was run."
+    }
+  ],
+  "public_release_approved": false,
+  "resources": {}
+}
